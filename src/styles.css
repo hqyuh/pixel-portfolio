@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@custom-variant night (&:where([data-mode="night"], [data-mode="night"] *));
+@custom-variant hover (&:hover);
+/* declare tablet before phone so phone wins */
+@custom-variant tablet (@media (max-width: 1000px));
+@custom-variant phone (@media (max-width: 760px));
+
+/* day and night colours: edit here */
+:root {
+  color-scheme: light;
+  --bg: #f6f3e6;
+  --ink: #24485a;
+  --ink-d: #1c3947;
+  --letter: #24485a;
+  --text: #33383a;
+  --line: #7d8b8f;
+  --line2: #1c3947;
+  --berry: #b5446e;
+  --orange: #e07b1c;
+  --sea: #5b9a98;
+  --brick: #d9534a;
+  --plum: #7b5a8c;
+  --paper: #fbf6e8;
+  --paper2: #fbf6e8;
+  --light: #f9d58a;
+  --panel: #24485a;
+  --peach: #f7cfa8;
+}
+:root[data-mode="night"] {
+  color-scheme: dark;
+  --bg: #1d252e;
+  --ink: #2f5567;
+  --ink-d: #14222b;
+  --letter: #36596a;
+  --text: #f0ead8;
+  --line: #7f97a3;
+  --berry: #b8487a;
+  --panel: #18303d;
+  --paper: #e9dcc4;
+  --paper2: #e9dcc4;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-berry: var(--berry);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-peach: var(--peach);
+}
+
+@theme {
+  --animate-bulb: bulb 1.2s steps(2) infinite;
+  --animate-flag: flag 1.7s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-step: step 2.4s linear infinite;
+  --animate-flame: flame 0.28s ease-in-out infinite alternate;
+  --animate-shoot: shoot 7s ease-in infinite;
+  @keyframes flame {
+    from {
+      transform: scale(1, 0.82);
+    }
+    to {
+      transform: scale(0.86, 1.12);
+    }
+  }
+  @keyframes shoot {
+    0% {
+      opacity: 0;
+      transform: rotate(-24deg) translateX(120px);
+    }
+    4% {
+      opacity: 1;
+    }
+    16%,
+    100% {
+      opacity: 0;
+      transform: rotate(-24deg) translateX(-260px);
+    }
+  }
+  @keyframes bulb {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @keyframes flag {
+    from {
+      transform: skewY(-7deg);
+    }
+    to {
+      transform: skewY(9deg) scaleX(0.92);
+    }
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.2;
+    }
+  }
+  @keyframes step {
+    0%,
+    12% {
+      opacity: 1;
+    }
+    13%,
+    100% {
+      opacity: 0.62;
+    }
+  }
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    color: var(--text);
+    background: var(--bg) url(./img/paper.webp) 0 0 / 480px;
+    /* longhands on purpose: the CSS optimiser folds font-stretch into `font` and breaks it */
+    font-family: var(--font-archivo), sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.45;
+    font-stretch: 82%;
+    overflow-x: clip;
+  }
+  button {
+    font-stretch: inherit;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--berry);
+    outline-offset: 4px;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* paper grain background */
+@utility bg-paper-grain {
+  background-image: url(./img/paper.webp);
+  background-size: 480px;
+}
+
+/* perforated stamp edge */
+@utility stamp-edge {
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 22px) calc(100% - 22px) no-repeat,
+    radial-gradient(circle 5px at 0 0, #0000 96%, #000) 0 0 / 18px 18px round,
+    radial-gradient(circle 5px at 100% 0, #0000 96%, #000) 0 0 / 18px 18px round,
+    radial-gradient(circle 5px at 0 100%, #0000 96%, #000) 0 0 / 18px 18px round,
+    radial-gradient(circle 5px at 100% 100%, #0000 96%, #000) 0 0 / 18px 18px round;
+  mask-composite: add, intersect, intersect, intersect;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(900px);
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.3, 1.35, 0.5, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
